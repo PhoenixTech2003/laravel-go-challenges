@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit article | Offcuts</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="23" r="4"/><path d="M1 11a16 16 0 0 1 16 16M1 3a24 24 0 0 1 24 24" fill="none" stroke="currentColor" stroke-width="4"/></svg>Offcuts</a>
+  <a class="btn" href="new.html">Write</a>
+</div></header>
+
+<main>
+  <div class="wrap"><div class="edit">
+    <h1>Edit article</h1>
+    <form action="article-saved.html" novalidate>
+      <div class="stackv">
+        <div>
+          <label for="f-title">Title</label>
+          <input id="f-title" maxlength="200" value="I deleted half my side project and it got better">
+        </div>
+        <div>
+          <label for="f-content">Article</label>
+          <textarea id="f-content">The settings page had nineteen options. I had used three of them, and I was the only user.
+
+So I spent a Saturday removing things. Each time I took out a feature, two bugs went with it. By the evening the whole app fitted in my head again.
+
+The rule I'm keeping: if I can't remember why something is there, it goes on a list. If nobody asks about it for a month, it goes.</textarea>
+          <p class="hint">Leave a blank line to start a new paragraph.</p>
+        </div>
+      </div>
+      <div class="stackv">
+        <div>
+          <label for="f-tags">Tags</label>
+          <input id="f-tags" value="projects, code">
+          <p class="hint">Separate tags with commas.</p>
+        </div>
+        <div>
+          <label for="f-date">Publishing date</label>
+          <input type="date" id="f-date" value="2026-12-14">
+        </div>
+        <div class="acts"><button class="btn main" type="submit">Save changes</button><a class="btn" href="article.html">Cancel</a></div>
+      </div>
+    </form>
+  </div></div>
+</main>
+
+</body>
+</html>

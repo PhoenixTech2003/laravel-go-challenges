@@ -1,0 +1,21 @@
+package routes
+
+import (
+	"net/http"
+
+	"go.laravel.com/config"
+	"go.laravel.com/routing"
+	"go.laravel.com/web"
+
+	"app/handlers/articles"
+)
+
+func Web(route *routing.Router, cfg *config.Config) {
+	route.Get("/", articles.Index)
+	route.Get("/write", articles.Write)
+	route.Post("/write", articles.Create)
+
+	route.Fallback(func(*web.Request) *web.Response {
+		return web.Abort(http.StatusNotFound)
+	})
+}

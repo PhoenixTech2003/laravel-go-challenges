@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No matching articles | Offcuts</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="23" r="4"/><path d="M1 11a16 16 0 0 1 16 16M1 3a24 24 0 0 1 24 24" fill="none" stroke="currentColor" stroke-width="4"/></svg>Offcuts</a>
+  <a class="btn" href="new.html">Write</a>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div class="text">
+      <a href="article.html"><h1>I deleted half my side project and it got better</h1></a>
+      <p>The settings page had nineteen options. I had used three of them, and I was the only user.</p>
+      <p>Latest, 14 Dec 2026</p>
+    </div>
+    <svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#ff7433"/><circle cx="240" cy="200" r="36.66666666666667" fill="#1c120c"/><circle cx="240" cy="200" r="83.33333333333334" fill="none" stroke="#1c120c" stroke-width="33.333333333333336"/><circle cx="240" cy="200" r="150" fill="none" stroke="#1c2fe0" stroke-width="33.333333333333336"/></svg>
+  </div></div>
+  <div class="wrap">
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter by tag">
+        <button type="button" class="chip" aria-pressed="false">All</button>
+        <button type="button" class="chip" aria-pressed="false">code</button>
+        <button type="button" class="chip" aria-pressed="false">databases</button>
+        <button type="button" class="chip" aria-pressed="true">life</button>
+        <button type="button" class="chip" aria-pressed="false">projects</button>
+        <button type="button" class="chip" aria-pressed="false">writing</button>
+      </div>
+      <div class="dates">
+        <label for="from">Published from<input type="date" id="from" value="2026-12-01"></label>
+        <label for="to">Published to<input type="date" id="to"></label>
+        <a class="btn" href="index.html">Clear</a>
+      </div>
+    </div>
+    <div class="state">
+      <h2>No articles match these filters</h2>
+      <p>Try another tag or a wider date range.</p>
+      <a class="btn" href="index.html">Clear filters</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
