@@ -3,7 +3,6 @@ package articles
 import (
 	"app/models"
 	"context"
-	"log/slog"
 	"uuid"
 
 	"go.laravel.com/inertia"
@@ -22,7 +21,11 @@ func Index(r *web.Request) *web.Response {
 		func(ctx context.Context) ([]models.Articles, error) {
 			return model.Query[models.Articles]().Latest("published_at").Limit(1).Get(ctx)
 		}, func(ctx context.Context) ([]models.Articles, error) {
-			return search.Query[models.Articles](params.Q).Latest("published_at").Get(ctx)
+			if params.From == nil || params.To == nil {
+
+				return search.Query[models.Articles](params.Q).Get(ctx)
+			}
+			return search.Query[models.Articles](params.Q).WhereGe("published_at", params.From).WhereLe("published_at", params.To).Get(ctx)
 		})
 
 	if err != nil {
@@ -49,6 +52,5 @@ func Create(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	slog.Info("test insertion", "test", "inserted")
 	return web.Redirect("/write")
 }

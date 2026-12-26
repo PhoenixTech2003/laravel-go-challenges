@@ -11,5 +11,5 @@ type Articles struct {
 	Title       string    `json:"title" search:"text"`
 	Excerpt     string    `json:"excerpt"`
 	Author      *string   `json:"author"`
-	PublishedAt date.Date `json:"published_at" search:"sortable"`
+	PublishedAt date.Date `json:"published_at" search:"sortable,filterable"`
 }
