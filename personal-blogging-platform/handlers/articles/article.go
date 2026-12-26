@@ -9,7 +9,14 @@ import (
 )
 
 func Index(r *web.Request) *web.Response {
-	return inertia.Render("Index")
+	articles, err := model.Query[models.Articles]().Latest("published_at").Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Index", inertia.Props{
+		"articles": articles,
+	})
 }
 
 func Write(r *web.Request) *web.Response {
