@@ -1,26 +1,17 @@
 import ArticlesSection from "@/components/ArticlesSection";
+import EmptyHero from "@/components/EmptyHero";
 import EmptyIndexSection from "@/components/EmptyIndex";
+import Hero from "@/components/Hero";
 import SearchBar from "@/components/SearchBar";
-import { eclipseExcerpt, formatDate } from "@/lib/helpers";
-import { Link } from "@inertiajs/react";
 
-
-
-
-export default function Index({ articles }: { articles: Article[] }) {
-    const heroArticle = articles[0]
+export default function Index({ articles, latestArticle }: { articles: Article[], latestArticle: Article[] }) {
     const noArticlesAvailable = articles.length === 0
+    const noLatestArticleAvailable = latestArticle.length === 0
+    const heroArticle = noLatestArticleAvailable ? null : latestArticle[0]
 
     return (
         <main>
-            <div className="hero"><div className="wrap">
-                <div className="text">
-                    <Link href="article.html"><h1>{heroArticle.title}</h1></Link>
-                    <p>{eclipseExcerpt(heroArticle.excerpt)}</p>
-                    <p>Latest,{formatDate(heroArticle.published_at)} </p>
-                </div>
-                <svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#ff7433" /><circle cx="240" cy="200" r="36.66666666666667" fill="#1c120c" /><circle cx="240" cy="200" r="83.33333333333334" fill="none" stroke="#1c120c" strokeWidth="33.333333333333336" /><circle cx="240" cy="200" r="150" fill="none" stroke="#1c2fe0" strokeWidth="33.333333333333336" /></svg>
-            </div></div>
+            {heroArticle ? <Hero title={heroArticle.title} excerpt={heroArticle.excerpt} publishedAt={heroArticle.published_at} /> : <EmptyHero />}
             <div className="wrap">
                 <SearchBar />
 
