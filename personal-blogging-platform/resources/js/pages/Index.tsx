@@ -22,14 +22,7 @@ export default function Index({ articles }: { articles: Article[] }) {
             </div></div>
             <div className="wrap">
                 <div className="filters">
-                    <div className="chips" role="group" aria-label="Filter by tag">
-                        <button type="button" className="chip" aria-pressed="true">All</button>
-                        <button type="button" className="chip" aria-pressed="false">code</button>
-                        <button type="button" className="chip" aria-pressed="false">databases</button>
-                        <button type="button" className="chip" aria-pressed="false">life</button>
-                        <button type="button" className="chip" aria-pressed="false">projects</button>
-                        <button type="button" className="chip" aria-pressed="false">writing</button>
-                    </div>
+                    <input placeholder="Search" />
                     <div className="dates">
                         <label htmlFor="from">Published from<input type="date" id="from" /></label>
                         <label htmlFor="to">Published to<input type="date" id="to" /></label>
