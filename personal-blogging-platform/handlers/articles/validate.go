@@ -24,11 +24,15 @@ func (f *WriteArticle) Rules() validation.Rules {
 }
 
 type ArticleFilters struct {
-	Q string `json:"q"`
+	Q    string    `json:"q"`
+	From date.Date `json:"from"`
+	To   date.Date `json:"to"`
 }
 
 func (f *ArticleFilters) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Q, rule.String),
+		rule.Field(&f.From, rule.Date),
+		rule.Field(&f.To, rule.Date),
 	)
 }
