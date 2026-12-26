@@ -37,7 +37,7 @@ export default function Write() {
                                 </div>
                                 <div>
                                     <label htmlFor="published_at">Publishing date</label>
-                                    <input type="date" id="published_at" name="published_at" value="2026-12-24" />
+                                    <input type="date" id="published_at" name="published_at" />
                                     {errors.publishedAt && <p className="text-red-700">{errors.publishedAt}</p>}
                                 </div>
                                 <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><a className="btn" href="index.html">Cancel</a></div>

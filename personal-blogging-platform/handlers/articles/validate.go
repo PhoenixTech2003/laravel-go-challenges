@@ -22,3 +22,13 @@ func (f *WriteArticle) Rules() validation.Rules {
 	)
 
 }
+
+type ArticleFilters struct {
+	Q string `json:"q"`
+}
+
+func (f *ArticleFilters) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Q, rule.String),
+	)
+}
