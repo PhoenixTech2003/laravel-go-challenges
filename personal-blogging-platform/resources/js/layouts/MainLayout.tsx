@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import { ReactNode } from "react";
+import { NuqsAdapter } from '@/lib/nuqs-inertia-adapter'
 
 export default function Layout({ children }: { children: ReactNode }) {
     return (
@@ -9,8 +10,10 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <Link className="btn" href="/write">Write</Link>
             </div></header>
 
+            <NuqsAdapter>
 
-            {children}
+                {children}
+            </NuqsAdapter>
         </>
 
     )
