@@ -1,0 +1,78 @@
+name: Deploy blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - personal-blogging-platform/**
+      - .github/workflows/deploy-blog.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two migrations or deployments at once, and never cancel one halfway.
+concurrency:
+  group: deploy-blog
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: personal-blogging-platform
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: laravel
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/laravel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: personal-blogging-platform/go.mod
+          cache-dependency-path: personal-blogging-platform/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: personal-blogging-platform/package-lock.json
+      - run: npm ci
+      - run: npm run types:check
+      - run: npm run build:ssr
+      - run: go vet ./...
+      - run: go test ./...
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_uCrUZskaBWDaLBEC7dMqFE34
+      VERCEL_PROJECT_ID: prj_ZtDBSKUeb7M2MwYoZplR0OR7CoM2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: personal-blogging-platform/go.mod
+          cache-dependency-path: personal-blogging-platform/go.sum
+      - run: npm install --global vercel@69.10.0
+      - run: go build -o "$RUNNER_TEMP/server" .
+      - name: Migrate the production database
+        run: vercel env run -e production -- sh -c 'DATABASE_URL="$POSTGRES_URL_NON_POOLING" exec "$RUNNER_TEMP/server" migrate --force'
+      - name: Deploy to production
+        run: vercel deploy --prod --yes
