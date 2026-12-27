@@ -3,9 +3,11 @@ package articles
 import (
 	"app/models"
 	"context"
+	"fmt"
 	"uuid"
 
 	"go.laravel.com/db"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/search"
@@ -31,7 +33,11 @@ func Index(r *web.Request) *web.Response {
 
 	if err != nil {
 		return web.Fail(err)
+
 	}
+
+	head.Merge(r, head.Head{Title: "Blog app"})
+
 	return inertia.Render("Index", inertia.Props{
 		"articles":      articles,
 		"latestArticle": latestArticle,
@@ -39,6 +45,7 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Write(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Blog app | New Blog"})
 	return inertia.Render("Write")
 }
 
@@ -61,6 +68,7 @@ func Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	head.Merge(r, head.Head{Title: fmt.Sprintf("Blog app | %v", article.Title)})
 	return inertia.Render("Article", inertia.Props{
 		"article": article,
 	})
@@ -82,6 +90,9 @@ func Edit(r *web.Request) *web.Response {
 	if err != nil {
 		web.Fail(err)
 	}
+
+	head.Merge(r, head.Head{Title: "Blog app | Edit"})
+
 	return inertia.Render("Edit", inertia.Props{
 		"article": article,
 	})
