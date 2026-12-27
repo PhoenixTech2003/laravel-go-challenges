@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.vercel
+node_modules
+app
+public/build
+public/hot
+bootstrap/ssr
+storage/logs/*
+storage/framework/*
+design
+tests

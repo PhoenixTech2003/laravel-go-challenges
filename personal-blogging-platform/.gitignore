@@ -7,6 +7,7 @@
 /.cursor/
 /.idea
 /.nova
+/.vercel
 /.vite
 /.vscode
 /.zed
@@ -19,3 +20,4 @@
 /storage/framework/air
 /storage/framework/air-queue
 Thumbs.db
+/.env.local

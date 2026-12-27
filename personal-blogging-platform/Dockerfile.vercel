@@ -1,0 +1,31 @@
+FROM node:24-slim AS assets
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json vite.config.ts components.json ./
+COPY public ./public
+COPY resources ./resources
+RUN npm run build:ssr
+
+FROM golang:1.27-alpine AS server
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/server .
+
+FROM node:24-alpine
+WORKDIR /app
+ENV NODE_ENV=production \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    INERTIA_SSR=true \
+    SERVER_HOST=0.0.0.0 \
+    SERVER_PORT=80
+COPY --from=server /out/server ./server
+COPY --from=assets /src/public ./public
+COPY --from=assets /src/bootstrap/ssr ./bootstrap/ssr
+COPY storage ./storage
+COPY docker/start.sh ./start.sh
+EXPOSE 80
+CMD ["sh", "./start.sh"]

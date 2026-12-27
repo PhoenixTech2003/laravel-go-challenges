@@ -87,6 +87,14 @@ laravel dev
 
 Open <http://localhost:8000>.
 
+## Deployment
+
+The live app is at <https://offcuts-jet.vercel.app>. It runs on Vercel as a container (`Dockerfile.vercel`) holding the Go server and the Inertia SSR server, with a Neon PostgreSQL database.
+
+Pushing changes in this directory to `main` runs [`deploy-blog.yml`](../.github/workflows/deploy-blog.yml), which tests the app, migrates the production database, then deploys. It needs a `VERCEL_TOKEN` repository secret.
+
+The previous version keeps serving while migrations run, so each migration must work with both the old and the new code.
+
 ## Useful commands
 
 ```shell
