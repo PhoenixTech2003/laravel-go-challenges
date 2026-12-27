@@ -12,7 +12,7 @@ export default function ArticleDetails({ article }: { article: Article }) {
                 <p className="meta">{formatDate(article.published_at)}</p>
                 <div className="body">{article.excerpt}
                 </div>
-                <div className="acts"><a className="btn main" href="edit.html">Edit</a><DeleteDialog /></div>
+                <div className="acts"><a className="btn main" href="edit.html">Edit</a><DeleteDialog id={article.id} /></div>
             </article></div>
         </main>
     )
