@@ -5,7 +5,7 @@ export default function EmptyIndexSection() {
     return (
         <div className="state">
             <h2>Nothing published yet</h2>
-            <Link className="btn main" href="/write">Write your first article</Link>
+            <Link prefetch="mount" className="btn main" href="/write">Write your first article</Link>
         </div>
     )
 }

@@ -3,7 +3,7 @@ import { Link } from "@inertiajs/react";
 
 export default function ArticleCard({ id, title, publishedAt, excerpt }: { title: string, publishedAt: Date, excerpt: string, id: string }) {
     return (
-        <Link className="row" href={`/article/${id}`}>
+        <Link prefetch="mount" className="row" href={`/article/${id}`}>
             <span className="meta">{formatDate(publishedAt)}</span>
             <div>
                 <h2>{title}</h2>

@@ -5,7 +5,7 @@ export default function Hero({ id, title, excerpt, publishedAt }: { title: strin
     return (
         <div className="hero"><div className="wrap">
             <div className="text">
-                <Link href={`/article/${id}`}><h1>{title}</h1></Link>
+                <Link prefetch="mount" href={`/article/${id}`}><h1>{title}</h1></Link>
                 <p>{eclipseExcerpt(excerpt)}</p>
                 <p>Latest,{formatDate(publishedAt)} </p>
             </div>
