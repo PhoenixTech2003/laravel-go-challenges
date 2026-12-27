@@ -1,34 +1,120 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Personal Blogging Platform
 
-## About Laravel
+A personal blog, called **Offcuts** in the UI, built with [Laravel for Go](https://laravel.com/go/docs), Inertia and React. You can write, read, edit, delete and search articles.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+This is challenge 1 of my [Laravel for Go challenges](../README.md).
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+## The challenge
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> **Personal Blogging Platform API** (difficulty: easy)
+>
+> Build a RESTful API that would power a personal blog.
+>
+> Skills: CRUD for main operations, databases (SQL or NoSQL), server-side RESTful API.
 
-## Learning Laravel
+| Requirement | Status | Where |
+| --- | --- | --- |
+| Return a list of articles, with filters such as publishing date or tags | Done, with text search and a date range; no tags | `Index` |
+| Return a single article by ID | Done | `Show` |
+| Create a new article | Done | `Create` |
+| Update a single article by ID | Done | `Update` |
+| Delete a single article by ID | Done | `Delete` |
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+The brief asks for an API only. I built a full-stack app instead: the handlers return Inertia pages and redirects rather than a standalone JSON API, and I added a UI on top.
 
-## Code of Conduct
+## What I built
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Home page** with the latest article as the hero and the list of articles below it
+- **Search and filters** by title and publishing date, kept in the URL so a filtered view can be shared
+- **Article page** with edit and delete actions
+- **One form for writing and editing**, with server-side validation errors shown beside each field
+- **Delete confirmation** dialog
+- **Toasts** for successful and failed saves
+- **Empty states** for when there are no articles
 
-## Security Vulnerabilities
+The static HTML designs I worked from are in [`design/`](design).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Routes
 
-## License
+| Method | Path | Handler | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/` | `Index` | List, search and filter articles |
+| `GET` | `/write` | `Write` | Show the new article form |
+| `POST` | `/write` | `Create` | Create an article |
+| `GET` | `/article/{id}` | `Show` | Show one article |
+| `GET` | `/article/{id}/edit` | `Edit` | Show the edit form |
+| `PATCH` | `/article/{id}/edit` | `Update` | Update an article |
+| `DELETE` | `/article/{id}` | `Delete` | Delete an article |
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Filters
+
+`GET /` accepts these query parameters:
+
+| Parameter | Example | Notes |
+| --- | --- | --- |
+| `q` | `side project` | Searches article titles |
+| `from` | `2026-12-01` | Only applied together with `to` |
+| `to` | `2026-12-31` | Only applied together with `from` |
+
+### Article fields
+
+| Form field | Rules |
+| --- | --- |
+| `title` | Required, at least 5 characters |
+| `article` | Required, at least 20 characters; stored in the `excerpt` column |
+| `author` | At least 3 characters when given |
+| `published_at` | Required date |
+
+## Tech stack
+
+- **Backend:** Go 1.27, Laravel for Go 0.4, PostgreSQL
+- **Frontend:** React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn components on Base UI, nuqs for URL state
+- **Tooling:** Vite Plus
+
+## Running it locally
+
+You need Go 1.27+, Node.js (22.18+, 24.11+ or 26+), PostgreSQL and the [Laravel CLI](https://laravel.com/go/docs/installation).
+
+```shell
+npm install
+cp .env.example .env
+laravel key:generate
+```
+
+Set `DATABASE_URL` in `.env` to match your PostgreSQL server, then run the migrations and start the app:
+
+```shell
+laravel migrate
+laravel dev
+```
+
+Open <http://localhost:8000>.
+
+## Useful commands
+
+```shell
+go test ./...         # Run the tests
+go vet ./...          # Vet the Go code
+npm run types:check   # Typecheck the frontend
+npm run check         # Lint and check formatting
+npm run build         # Build the frontend assets
+```
+
+## Where things live
+
+| Path | Contents |
+| --- | --- |
+| `routes/web.go` | Route definitions |
+| `handlers/articles/` | Article handlers and validation rules |
+| `models/articles.go` | Article model and its searchable fields |
+| `database/migrations/` | Database migrations |
+| `resources/js/pages/` | Inertia pages |
+| `resources/js/components/` | Shared React components |
+
+## Possible next steps
+
+- Add tags and filter by them
+- Add feature tests for the article handlers
+- Allow filtering with only a start or only an end date
+- Expose the same operations as a JSON API under `/api`
+- Put writing, editing and deleting behind a login
