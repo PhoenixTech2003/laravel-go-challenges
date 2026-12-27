@@ -16,6 +16,7 @@ import (
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
+	"app/middleware"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -33,6 +34,8 @@ func Options() laravel.Options {
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// Vercel terminates HTTPS in front of the container.
 			m.Proxies = []string{"*"}
+
+			m.Global.Append(middleware.CacheAssets{})
 
 			m.Web.Append(auth.Session[models.User]{})
 

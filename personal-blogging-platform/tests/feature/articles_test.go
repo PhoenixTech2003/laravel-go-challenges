@@ -23,11 +23,20 @@ func TestEditingAMissingArticleReturnsNotFound(t *testing.T) {
 	client.Get("/article/" + uuid.NewV4().String() + "/edit").AssertNotFound()
 }
 
-func TestTheArticlesIndexDefersTheList(t *testing.T) {
+func TestTheFirstLoadIncludesTheArticles(t *testing.T) {
 	client := tests.New(t)
 	article := client.Create(factories.Article)
 
 	client.Get("/").
+		AssertProp("latestArticle.0.id", article.ID).
+		AssertProp("articles.0.id", article.ID)
+}
+
+func TestInAppVisitsDeferTheArticles(t *testing.T) {
+	client := tests.New(t)
+	article := client.Create(factories.Article)
+
+	client.Get("/").Reload().
 		AssertProp("latestArticle.0.id", article.ID).
 		AssertDeferred("articles").
 		AssertPropMissing("articles").
@@ -39,7 +48,7 @@ func TestPrefetchingTheArticlesIndexIncludesTheList(t *testing.T) {
 	client := tests.New(t)
 	article := client.Create(factories.Article)
 
-	client.WithHeader("Purpose", "prefetch").Get("/").AssertProp("articles.0.id", article.ID)
+	client.WithHeader("Purpose", "prefetch").Get("/").Reload().AssertProp("articles.0.id", article.ID)
 }
 
 func TestFilteringArticlesByTitle(t *testing.T) {
@@ -48,7 +57,6 @@ func TestFilteringArticlesByTitle(t *testing.T) {
 	client.Create(factories.Article.State(titled("Baking bread")))
 
 	client.Get("/?q=learning").
-		LoadDeferredProps().
 		AssertPropCount("articles", 1).
 		AssertProp("articles.0.id", match.ID)
 }

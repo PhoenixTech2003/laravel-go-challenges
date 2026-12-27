@@ -29,12 +29,12 @@ func Index(r *web.Request) *web.Response {
 
 	props := inertia.Props{
 		"latestArticle": latestArticle.Get,
-		"articles":      inertia.Defer(articles.Get).Rescue(),
+		"articles":      inertia.Lazy(articles.Get).Rescue(),
 	}
-	// A prefetch already runs in the background, so deferring would only
-	// bring the skeleton back when the reader opens the page.
-	if r.IsPrefetch() {
-		props["articles"] = articles.Get
+	// Only in-app visits show the skeleton. A first load would wait for another
+	// round trip, and a prefetch already runs in the background.
+	if r.Header.Get("X-Inertia") != "" && !r.IsPrefetch() {
+		props["articles"] = inertia.Defer(articles.Get).Rescue()
 	}
 
 	return inertia.Render("Index", props)
