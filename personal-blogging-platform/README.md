@@ -6,11 +6,10 @@ This is challenge 1 of my [Laravel for Go challenges](../README.md).
 
 ## The challenge
 
-> **Personal Blogging Platform API** (difficulty: easy)
->
-> Build a RESTful API that would power a personal blog.
->
-> Skills: CRUD for main operations, databases (SQL or NoSQL), server-side RESTful API.
+Build a Laravel for Go app that powers a personal blog.
+
+- **Difficulty:** Easy
+- **Skills:** CRUD for main operations, databases
 
 | Requirement | Status | Where |
 | --- | --- | --- |
@@ -19,8 +18,6 @@ This is challenge 1 of my [Laravel for Go challenges](../README.md).
 | Create a new article | Done | `Create` |
 | Update a single article by ID | Done | `Update` |
 | Delete a single article by ID | Done | `Delete` |
-
-The brief asks for an API only. I built a full-stack app instead: the handlers return Inertia pages and redirects rather than a standalone JSON API, and I added a UI on top.
 
 ## What I built
 
@@ -110,11 +107,3 @@ npm run build         # Build the frontend assets
 | `database/migrations/` | Database migrations |
 | `resources/js/pages/` | Inertia pages |
 | `resources/js/components/` | Shared React components |
-
-## Possible next steps
-
-- Add tags and filter by them
-- Add feature tests for the article handlers
-- Allow filtering with only a start or only an end date
-- Expose the same operations as a JSON API under `/api`
-- Put writing, editing and deleting behind a login

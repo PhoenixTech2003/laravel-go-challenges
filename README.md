@@ -10,7 +10,7 @@ I'm learning [Laravel for Go](https://laravel.com/go/docs) by building backend p
 
 ### 1. Personal Blogging Platform
 
-The brief was a RESTful API for a personal blog: list, view, create, update and delete articles, with filters on the list. I built those operations as a full-stack app with an Inertia and React UI, including title search and a publishing date filter.
+A full-stack personal blog where you can list, view, create, update and delete articles. It has an Inertia and React UI, with title search and a publishing date filter.
 
 [Read more](personal-blogging-platform/README.md)
 
