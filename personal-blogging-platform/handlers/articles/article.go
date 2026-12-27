@@ -75,3 +75,13 @@ func Delete(r *web.Request) *web.Response {
 	}
 	return web.Redirect("/")
 }
+
+func Edit(r *web.Request) *web.Response {
+	article, err := model.FromRoute[models.Articles](r, "id")
+	if err != nil {
+		web.Fail(err)
+	}
+	return inertia.Render("Edit", inertia.Props{
+		"article": article,
+	})
+}
