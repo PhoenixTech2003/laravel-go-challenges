@@ -1,7 +1,7 @@
 import { eclipseExcerpt, formatDate } from "@/lib/helpers";
 import { Link } from "@inertiajs/react";
 
-export default function Hero({ title, excerpt, publishedAt }: { title: string, excerpt: string, publishedAt: Date }) {
+export default function Hero({ id, title, excerpt, publishedAt }: { title: string, excerpt: string, publishedAt: Date, id: string }) {
     return (
         <div className="hero"><div className="wrap">
             <div className="text">

@@ -11,7 +11,7 @@ export default function Index({ articles, latestArticle }: { articles: Article[]
 
     return (
         <main>
-            {heroArticle ? <Hero title={heroArticle.title} excerpt={heroArticle.excerpt} publishedAt={heroArticle.published_at} /> : <EmptyHero />}
+            {heroArticle ? <Hero id={heroArticle.id} title={heroArticle.title} excerpt={heroArticle.excerpt} publishedAt={heroArticle.published_at} /> : <EmptyHero />}
             <div className="wrap">
                 <SearchBar />
 
