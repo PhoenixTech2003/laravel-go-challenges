@@ -1,0 +1,56 @@
+@import 'tailwindcss' source(none);
+
+@source './*.html';
+
+@theme {
+    --font-sans: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #1b2370;
+    --color-faded: #5c649c;
+    --color-rule: #ccd2ea;
+    --color-tint: #ebeefa;
+    --color-highlighter: #fff04d;
+    --color-redpen: #bf1230;
+}
+
+/* Status is drawn on the title: doing = highlighter swipe, done = pen strike. */
+@utility mark-status {
+    --swipe: 0%;
+    --strike: 0%;
+    background-image:
+        linear-gradient(transparent 53%, currentColor 53% 59%, transparent 59%),
+        linear-gradient(transparent 8%, var(--color-highlighter) 8% 94%, transparent 94%);
+    background-repeat: no-repeat;
+    background-size:
+        var(--strike) 100%,
+        var(--swipe) 100%;
+    transition:
+        background-size 400ms ease-out,
+        color 400ms;
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+    [data-status='doing'] & {
+        --swipe: 100%;
+    }
+    [data-status='done'] & {
+        --strike: 100%;
+        color: var(--color-faded);
+    }
+}
+
+@utility field {
+    @apply w-full rounded-md border border-faded bg-white px-3 py-2.5 text-lg text-ink placeholder:text-faded aria-invalid:border-redpen;
+}
+@utility btn {
+    @apply cursor-pointer rounded-md border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-white;
+}
+@utility btn-primary {
+    @apply cursor-pointer rounded-md border border-ink bg-ink px-4 py-2 font-semibold text-white hover:bg-ink/85;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+}

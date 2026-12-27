@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Done | Todo</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap"
+            rel="stylesheet"
+        />
+        <link href="styles.css" rel="stylesheet" />
+    </head>
+    <body class="bg-white font-sans text-ink antialiased">
+        <div class="grid min-h-dvh lg:grid-cols-[1fr_27rem]">
+            <main class="min-w-0 pb-24">
+                <header class="flex items-center justify-between gap-4 px-6 pt-6 sm:px-12">
+                    <p class="text-xl font-bold tracking-tight">Todo</p>
+                    <p class="text-faded">
+                        Ada Banda
+                        <a href="sign-in.html" class="ml-3 font-semibold text-ink underline underline-offset-4"
+                            >Sign out</a
+                        >
+                    </p>
+                </header>
+                <h1 class="sr-only">Tasks</h1>
+                <form class="mt-10 flex gap-3 px-6 sm:px-12">
+                    <label for="new-task" class="sr-only">New task</label>
+                    <input id="new-task" placeholder="What needs doing?" class="field min-w-0 flex-1" />
+                    <button type="button" class="btn-primary shrink-0">Add task</button>
+                </form>
+                <nav
+                    aria-label="Filter by status"
+                    class="mt-8 flex gap-5 border-b border-rule px-6 text-lg sm:gap-8 sm:px-12"
+                >
+                    <a href="tasks.html" class="-mb-px border-b-3 pb-2 border-transparent text-faded hover:text-ink"
+                        >All 7</a
+                    >
+                    <a
+                        href="tasks-todo.html"
+                        class="-mb-px border-b-3 pb-2 border-transparent text-faded hover:text-ink"
+                        >To do 3</a
+                    >
+                    <a
+                        href="tasks-doing.html"
+                        class="-mb-px border-b-3 pb-2 border-transparent text-faded hover:text-ink"
+                        >Doing 2</a
+                    >
+                    <a
+                        href="tasks-done.html"
+                        aria-current="page"
+                        class="-mb-px border-b-3 pb-2 border-ink font-semibold"
+                        >Done 2</a
+                    >
+                </nav>
+                <ul>
+                    <li data-status="done" class="flex items-start gap-4 border-b border-rule px-6 py-5 sm:px-12">
+                        <a href="task.html" class="min-w-0 flex-1">
+                            <span class="text-2xl leading-snug font-medium tracking-tight sm:text-[1.75rem]"
+                                ><span class="mark-status">Pay the electricity bill</span></span
+                            >
+                            <span class="mt-1 block text-faded">Done</span>
+                        </a>
+                        <button type="button" class="btn mt-0.5 w-24 shrink-0 px-0">Reopen</button>
+                    </li>
+                    <li data-status="done" class="flex items-start gap-4 border-b border-rule px-6 py-5 sm:px-12">
+                        <a href="task.html" class="min-w-0 flex-1">
+                            <span class="text-2xl leading-snug font-medium tracking-tight sm:text-[1.75rem]"
+                                ><span class="mark-status">Return library books</span></span
+                            >
+                            <span class="mt-1 block text-faded">Done</span>
+                        </a>
+                        <button type="button" class="btn mt-0.5 w-24 shrink-0 px-0">Reopen</button>
+                    </li>
+                </ul>
+            </main>
+            <aside aria-label="Task details" class="bg-tint px-6 py-6 sm:px-10 lg:pt-24 max-lg:hidden">
+                <p class="text-lg text-faded">Choose a task to see its details.</p>
+            </aside>
+        </div>
+    </body>
+</html>

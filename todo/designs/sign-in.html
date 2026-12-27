@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sign in | Todo</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap"
+            rel="stylesheet"
+        />
+        <link href="styles.css" rel="stylesheet" />
+    </head>
+    <body class="bg-white font-sans text-ink antialiased">
+        <main class="grid min-h-dvh lg:grid-cols-[1fr_30rem]">
+            <div class="px-6 pt-10 pb-12 sm:px-12 lg:flex lg:flex-col lg:justify-center lg:py-12">
+                <ul class="space-y-3 text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.1] font-semibold tracking-tight">
+                    <li data-status="done"><span class="mark-status inline">Create an account</span></li>
+                    <li data-status="doing"><h1 class="mark-status inline">Sign in</h1></li>
+                    <li data-status="todo"><span class="mark-status inline">Get on with it</span></li>
+                </ul>
+            </div>
+            <div class="bg-tint px-6 py-12 sm:px-12 lg:flex lg:flex-col lg:justify-center">
+                <form class="max-w-md space-y-5" action="tasks.html">
+                    <!-- Wrong-password state: open sign-in.html#rejected -->
+                    <p
+                        id="rejected"
+                        class="hidden rounded-md border border-redpen bg-white px-3 py-2.5 text-redpen target:block"
+                    >
+                        That email and password don’t match. Check them and try again.
+                    </p>
+                    <div>
+                        <label for="email" class="mb-1.5 block font-semibold">Email</label
+                        ><input id="email" type="email" autocomplete="email" class="field" />
+                    </div>
+                    <div>
+                        <label for="password" class="mb-1.5 block font-semibold">Password</label
+                        ><input id="password" type="password" autocomplete="current-password" class="field" />
+                    </div>
+                    <button class="btn-primary w-full py-3 text-lg">Sign in</button>
+                </form>
+                <p class="mt-6 text-faded">
+                    New here?
+                    <a href="register.html" class="font-semibold text-ink underline underline-offset-4"
+                        >Create an account</a
+                    >
+                </p>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Create an account | Todo</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap"
+            rel="stylesheet"
+        />
+        <link href="styles.css" rel="stylesheet" />
+    </head>
+    <body class="bg-white font-sans text-ink antialiased">
+        <main class="grid min-h-dvh lg:grid-cols-[1fr_30rem]">
+            <div class="px-6 pt-10 pb-12 sm:px-12 lg:flex lg:flex-col lg:justify-center lg:py-12">
+                <ul class="space-y-3 text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.1] font-semibold tracking-tight">
+                    <li data-status="doing"><h1 class="mark-status inline">Create an account</h1></li>
+                    <li data-status="todo"><span class="mark-status inline">Add a task</span></li>
+                    <li data-status="todo"><span class="mark-status inline">Cross it off</span></li>
+                </ul>
+            </div>
+            <div class="bg-tint px-6 py-12 sm:px-12 lg:flex lg:flex-col lg:justify-center">
+                <form class="max-w-md space-y-5" action="tasks.html">
+                    <div>
+                        <label for="name" class="mb-1.5 block font-semibold">Name</label
+                        ><input id="name" type="text" autocomplete="name" class="field" />
+                    </div>
+                    <div>
+                        <label for="email" class="mb-1.5 block font-semibold">Email</label
+                        ><input id="email" type="email" autocomplete="email" class="field" />
+                    </div>
+                    <div>
+                        <label for="password" class="mb-1.5 block font-semibold">Password (8 characters or more)</label
+                        ><input id="password" type="password" autocomplete="new-password" class="field" />
+                    </div>
+                    <button class="btn-primary w-full py-3 text-lg">Create account</button>
+                </form>
+                <p class="mt-6 text-faded">
+                    Already have an account?
+                    <a href="sign-in.html" class="font-semibold text-ink underline underline-offset-4">Sign in</a>
+                </p>
+            </div>
+        </main>
+    </body>
+</html>
