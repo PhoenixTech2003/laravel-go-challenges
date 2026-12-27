@@ -54,3 +54,7 @@ func Create(r *web.Request) *web.Response {
 
 	return web.Redirect("/write")
 }
+
+func Show(r *web.Request) *web.Response {
+	return inertia.Render("Article")
+}
