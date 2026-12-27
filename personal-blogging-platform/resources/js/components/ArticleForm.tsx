@@ -15,15 +15,17 @@ type ArticleFormProps = {
     toastErrorDescription: string,
     toastSuccessTitle: string,
     toastSuccessDescription: string,
+    action: string,
 
 }
 
 export default function ArticleForm({ props, articleValues }: { props: ArticleFormProps, articleValues?: Article }) {
+    const publishedAt = articleValues?.published_at ? new Date(articleValues.published_at).toISOString().split("T")[0] : undefined
 
     return (
         <div className="wrap"><div className="edit">
             <h1>{props.title}</h1>
-            <Form<ArticleForm> action="/write" method="post" onError={() => toast.add({
+            <Form<ArticleForm> action={props.action} method="post" onError={() => toast.add({
                 title: <>{props.toastErrorTitle}</>,
                 type: "error",
                 description: <>{props.toastErrorDescription}</>
@@ -56,7 +58,7 @@ export default function ArticleForm({ props, articleValues }: { props: ArticleFo
                             </div>
                             <div>
                                 <label htmlFor="published_at">Publishing date</label>
-                                <input defaultValue={articleValues?.published_at.toDateString()} type="date" id="published_at" name="published_at" />
+                                <input type="date" defaultValue={publishedAt} id="published_at" name="published_at" />
                                 {errors.published_at && <p className="text-red-700">{errors.published_at}</p>}
                             </div>
                             <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><a className="btn" href="index.html">Cancel</a></div>
