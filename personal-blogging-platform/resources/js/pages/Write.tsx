@@ -1,8 +1,4 @@
 import ArticleForm from "@/components/ArticleForm"
-import { toast } from "@/components/ui/toast"
-import { Form } from "@inertiajs/react"
-
-
 
 export default function Write() {
     return (
