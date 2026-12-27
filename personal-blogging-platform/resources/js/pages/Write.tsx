@@ -1,3 +1,4 @@
+import { toast } from "@/components/ui/toast"
 import { Form } from "@inertiajs/react"
 
 interface ArticleForm {
@@ -12,7 +13,15 @@ export default function Write() {
         <main>
             <div className="wrap"><div className="edit">
                 <h1>New article</h1>
-                <Form<ArticleForm> action="/write" method="post">
+                <Form<ArticleForm> action="/write" method="post" onError={() => toast.add({
+                    title: "Failed to create article",
+                    type: "error",
+                    description: "Please verify your submission and submit again"
+                })} onSuccess={() => toast.add({
+                    title: "Article created",
+                    type: "success",
+                    description: "Your article has been created succefully"
+                })}>
                     {({ errors, processing }) => (
                         <>
                             <div className="stackv">

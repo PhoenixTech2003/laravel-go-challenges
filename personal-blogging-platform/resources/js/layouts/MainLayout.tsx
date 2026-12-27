@@ -1,6 +1,7 @@
 import { Link } from "@inertiajs/react";
 import { ReactNode } from "react";
 import { NuqsAdapter } from '@/lib/nuqs-inertia-adapter'
+import { Toaster } from "@/components/ui/toast";
 
 export default function Layout({ children }: { children: ReactNode }) {
     return (
@@ -13,6 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <NuqsAdapter>
 
                 {children}
+                <Toaster />
             </NuqsAdapter>
         </>
 
