@@ -2,7 +2,6 @@ package articles
 
 import (
 	"app/models"
-	"context"
 	"fmt"
 	"uuid"
 
@@ -11,7 +10,6 @@ import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/search"
-	"go.laravel.com/task"
 	"go.laravel.com/web"
 )
 
@@ -20,28 +18,26 @@ func Index(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	latestArticle, articles, err := task.Both(r,
-		func(ctx context.Context) ([]models.Articles, error) {
-			return model.Query[models.Articles]().Latest("published_at").Limit(1).Get(ctx)
-		}, func(ctx context.Context) ([]models.Articles, error) {
-			if params.From == nil || params.To == nil {
 
-				return search.Query[models.Articles](params.Q).Get(ctx)
-			}
-			return search.Query[models.Articles](params.Q).WhereGe("published_at", params.From).WhereLe("published_at", params.To).Get(ctx)
-		})
-
-	if err != nil {
-		return web.Fail(err)
-
+	latestArticle := model.Query[models.Articles]().Latest("published_at").Limit(1)
+	articles := search.Query[models.Articles](params.Q)
+	if params.From != nil && params.To != nil {
+		articles = articles.WhereGe("published_at", params.From).WhereLe("published_at", params.To)
 	}
 
 	head.Merge(r, head.Head{Title: "Blog app"})
 
-	return inertia.Render("Index", inertia.Props{
-		"articles":      articles,
-		"latestArticle": latestArticle,
-	})
+	props := inertia.Props{
+		"latestArticle": latestArticle.Get,
+		"articles":      inertia.Defer(articles.Get).Rescue(),
+	}
+	// A prefetch already runs in the background, so deferring would only
+	// bring the skeleton back when the reader opens the page.
+	if r.IsPrefetch() {
+		props["articles"] = articles.Get
+	}
+
+	return inertia.Render("Index", props)
 }
 
 func Write(r *web.Request) *web.Response {

@@ -1,9 +1,9 @@
-import { eclipseExcerpt, formatDate } from "@/lib/helpers";
+import { articlePageProps, eclipseExcerpt, formatDate } from "@/lib/helpers";
 import { Link } from "@inertiajs/react";
 
 export default function ArticleCard({ id, title, publishedAt, excerpt }: { title: string, publishedAt: Date, excerpt: string, id: string }) {
     return (
-        <Link prefetch="mount" className="row" href={`/article/${id}`}>
+        <Link prefetch="mount" className="row" href={`/article/${id}`} component="Article" pageProps={articlePageProps({ id, title, excerpt, published_at: publishedAt })}>
             <span className="meta">{formatDate(publishedAt)}</span>
             <div>
                 <h2>{title}</h2>

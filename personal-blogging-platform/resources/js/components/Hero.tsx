@@ -1,11 +1,11 @@
-import { eclipseExcerpt, formatDate } from "@/lib/helpers";
+import { articlePageProps, eclipseExcerpt, formatDate } from "@/lib/helpers";
 import { Link } from "@inertiajs/react";
 
 export default function Hero({ id, title, excerpt, publishedAt }: { title: string, excerpt: string, publishedAt: Date, id: string }) {
     return (
         <div className="hero"><div className="wrap">
             <div className="text">
-                <Link prefetch="mount" href={`/article/${id}`}><h1>{title}</h1></Link>
+                <Link prefetch="mount" href={`/article/${id}`} component="Article" pageProps={articlePageProps({ id, title, excerpt, published_at: publishedAt })}><h1>{title}</h1></Link>
                 <p>{eclipseExcerpt(excerpt)}</p>
                 <p>Latest,{formatDate(publishedAt)} </p>
             </div>

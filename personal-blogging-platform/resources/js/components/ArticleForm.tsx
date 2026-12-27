@@ -62,7 +62,7 @@ export default function ArticleForm({ props, articleValues }: { props: ArticleFo
                                 <input type="date" defaultValue={publishedAt} id="published_at" name="published_at" />
                                 {errors.published_at && <p className="text-red-700">{errors.published_at}</p>}
                             </div>
-                            <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><Link prefetch="mount" className="btn" href="/">Cancel</Link></div>
+                            <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><Link prefetch="mount" className="btn" href="/" component="Index">Cancel</Link></div>
                         </div>
                     </>
                 )}

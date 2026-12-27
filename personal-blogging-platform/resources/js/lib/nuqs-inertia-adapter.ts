@@ -33,6 +33,7 @@ function useNuqsInertiaAdapter(): AdapterInterface {
       // Server-side request
       if (options?.shallow === false) {
         router.visit(url, {
+          only: ['articles'],
           replace: options.history === 'replace',
           preserveScroll: !options.scroll,
           preserveState: true,

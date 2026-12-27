@@ -357,11 +357,45 @@ textarea:focus {
     justify-items: start
 }
 
-.bone {
-    height: 24px;
-    border-radius: 6px;
-    background: var(--line);
-    margin-block: 26px
+/* Layered so Tailwind classes can size each bone. */
+@layer components {
+    .bone {
+        height: 24px;
+        border-radius: 6px;
+        background: var(--line);
+        /* Prefetched pages are ready almost at once, so wait before showing bones. */
+        animation: bone-in .2s .1s both, bone-pulse 2s .3s infinite
+    }
+
+    .bone+.bone {
+        margin-top: 12px
+    }
+
+    .stackv>.bone+.bone {
+        margin-top: 0
+    }
+
+    .hero .bone {
+        background: #1c120c40
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        .bone {
+            animation: bone-in .2s .1s both
+        }
+    }
+}
+
+@keyframes bone-in {
+    from {
+        opacity: 0
+    }
+}
+
+@keyframes bone-pulse {
+    50% {
+        opacity: .5
+    }
 }
 
 /* ---------- One article ---------- */
@@ -397,7 +431,8 @@ textarea:focus {
     padding-block: 36px 56px
 }
 
-.edit form {
+.edit form,
+.edit .fields {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 24px 40px;
@@ -520,6 +555,7 @@ dialog p {
 
     .filters,
     .edit form,
+    .edit .fields,
     .build .wrap {
         grid-template-columns: minmax(0, 1fr)
     }

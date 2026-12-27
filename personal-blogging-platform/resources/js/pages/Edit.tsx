@@ -1,7 +1,12 @@
 import ArticleForm from "@/components/ArticleForm";
+import { ArticleFormSkeleton } from "@/components/Skeletons";
 import { Article } from "@/types";
 
-export default function EditArticlePage({ article }: { article: Article }) {
+export default function EditArticlePage({ article }: { article?: Article }) {
+    if (!article) {
+        return <main><ArticleFormSkeleton title="Update Article" /></main>
+    }
+
     return (
         <main>
 
