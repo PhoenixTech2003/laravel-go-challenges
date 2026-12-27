@@ -1,8 +1,11 @@
+import { Link } from "@inertiajs/react";
+
+
 export default function EmptyIndexSection() {
     return (
         <div className="state">
             <h2>Nothing published yet</h2>
-            <a className="btn main" href="new.html">Write your first article</a>
+            <Link className="btn main" href="/write">Write your first article</Link>
         </div>
     )
 }

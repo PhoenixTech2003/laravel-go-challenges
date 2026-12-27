@@ -4,7 +4,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 
 export default function DeleteDialog({ id }: { id: string }) {
     function DeletePost() {
-        router.delete(`/articles/${id}`)
+        router.delete(`/article/${id}`)
     }
     return (
         <Dialog>
@@ -18,7 +18,7 @@ export default function DeleteDialog({ id }: { id: string }) {
                 </DialogHeader>
                 <DialogFooter>
                     <DialogClose render={<Button variant={"outline"}>Cancel</Button>} />
-                    <Button variant={"destructive"}>Delete</Button>
+                    <Button onClick={DeletePost} variant={"destructive"}>Delete</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

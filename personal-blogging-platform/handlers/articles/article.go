@@ -52,7 +52,7 @@ func Create(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.Redirect("/write")
+	return web.Redirect("/")
 }
 
 func Show(r *web.Request) *web.Response {
@@ -63,4 +63,15 @@ func Show(r *web.Request) *web.Response {
 	return inertia.Render("Article", inertia.Props{
 		"article": article,
 	})
+}
+
+func Delete(r *web.Request) *web.Response {
+	article, err := model.FromRoute[models.Articles](r, "id")
+	if err != nil {
+		return web.Fail(err)
+	}
+	if err := model.Delete(r, &article); err != nil {
+		return web.Fail(err)
+	}
+	return web.Redirect("/")
 }

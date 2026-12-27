@@ -4,7 +4,7 @@ interface ArticleForm {
     title: string,
     article: string,
     author: string,
-    publishedAt: Date
+    published_at: Date
 }
 
 export default function Write() {
@@ -38,7 +38,7 @@ export default function Write() {
                                 <div>
                                     <label htmlFor="published_at">Publishing date</label>
                                     <input type="date" id="published_at" name="published_at" />
-                                    {errors.publishedAt && <p className="text-red-700">{errors.publishedAt}</p>}
+                                    {errors.published_at && <p className="text-red-700">{errors.published_at}</p>}
                                 </div>
                                 <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><a className="btn" href="index.html">Cancel</a></div>
                             </div>
