@@ -1,4 +1,4 @@
-import { Form } from "@inertiajs/react";
+import { Form, Link } from "@inertiajs/react";
 import { toast } from "./ui/toast";
 import { Article } from "@/types";
 
@@ -61,7 +61,7 @@ export default function ArticleForm({ props, articleValues }: { props: ArticleFo
                                 <input type="date" defaultValue={publishedAt} id="published_at" name="published_at" />
                                 {errors.published_at && <p className="text-red-700">{errors.published_at}</p>}
                             </div>
-                            <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><a className="btn" href="index.html">Cancel</a></div>
+                            <div className="acts"><button disabled={processing} className="btn main" type="submit">{processing ? "Publishing article" : "Publish article"}</button><Link className="btn" href="/">Cancel</Link></div>
                         </div>
                     </>
                 )}
