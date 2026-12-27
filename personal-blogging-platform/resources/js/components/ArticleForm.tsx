@@ -22,7 +22,7 @@ export default function ArticleForm({ props, articleValues }: { props: ArticleFo
 
     return (
         <div className="wrap"><div className="edit">
-            <h1>New article</h1>
+            <h1>{props.title}</h1>
             <Form<ArticleForm> action="/write" method="post" onError={() => toast.add({
                 title: <>{props.toastErrorTitle}</>,
                 type: "error",
