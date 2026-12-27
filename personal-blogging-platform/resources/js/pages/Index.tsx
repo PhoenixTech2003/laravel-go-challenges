@@ -3,6 +3,7 @@ import EmptyHero from "@/components/EmptyHero";
 import EmptyIndexSection from "@/components/EmptyIndex";
 import Hero from "@/components/Hero";
 import SearchBar from "@/components/SearchBar";
+import { Article } from "@/types";
 
 export default function Index({ articles, latestArticle }: { articles: Article[], latestArticle: Article[] }) {
     const noArticlesAvailable = articles.length === 0

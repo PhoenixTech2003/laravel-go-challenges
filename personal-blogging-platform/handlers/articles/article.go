@@ -56,5 +56,11 @@ func Create(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	return inertia.Render("Article")
+	article, err := model.FromRoute[models.Articles](r, "id")
+	if err != nil {
+		return web.Fail(err)
+	}
+	return inertia.Render("Article", inertia.Props{
+		"article": article,
+	})
 }

@@ -1,3 +1,4 @@
+import { Article } from "@/types"
 import ArticleCard from "./ArticleCard"
 
 export default function ArticlesSection({ articles }: { articles: Article[] }) {
