@@ -17,6 +17,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/article/{id}", articles.Show)
 	route.Delete("/article/{id}", articles.Delete)
 	route.Get("article/{id}/edit", articles.Edit)
+	route.Patch("article/{id}/edit", articles.Update)
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

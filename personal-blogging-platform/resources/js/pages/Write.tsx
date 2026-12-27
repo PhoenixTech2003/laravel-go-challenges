@@ -9,7 +9,8 @@ export default function Write() {
                 toastErrorDescription: "Please verify your submission and submit once again",
                 toastSuccessTitle: "Article created successfully",
                 toastSuccessDescription: "Your article has been created Successfully",
-                action: "/write"
+                action: "/write",
+                method: "post"
             }} />
         </main>
     )

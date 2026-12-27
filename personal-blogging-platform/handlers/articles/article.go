@@ -5,6 +5,7 @@ import (
 	"context"
 	"uuid"
 
+	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/search"
@@ -84,4 +85,23 @@ func Edit(r *web.Request) *web.Response {
 	return inertia.Render("Edit", inertia.Props{
 		"article": article,
 	})
+}
+
+func Update(r *web.Request) *web.Response {
+	article, err := model.FromRoute[models.Articles](r, "id")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	form, err := r.Validate[WriteArticle]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	updateValues := db.Values{"title": form.Title, "author": form.Author, "excerpt": form.Article, "published_at": form.PublishedAt}
+	if err := model.Update(r, &article, updateValues); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.Redirect("/")
 }

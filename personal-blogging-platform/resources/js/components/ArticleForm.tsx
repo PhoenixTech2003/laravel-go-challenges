@@ -16,6 +16,7 @@ type ArticleFormProps = {
     toastSuccessTitle: string,
     toastSuccessDescription: string,
     action: string,
+    method: "post" | "patch"
 
 }
 
@@ -25,7 +26,7 @@ export default function ArticleForm({ props, articleValues }: { props: ArticleFo
     return (
         <div className="wrap"><div className="edit">
             <h1>{props.title}</h1>
-            <Form<ArticleForm> action={props.action} method="post" onError={() => toast.add({
+            <Form<ArticleForm> action={props.action} method={props.method} onError={() => toast.add({
                 title: <>{props.toastErrorTitle}</>,
                 type: "error",
                 description: <>{props.toastErrorDescription}</>

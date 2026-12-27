@@ -12,7 +12,8 @@ export default function EditArticlePage({ article }: { article: Article }) {
                     toastErrorDescription: "We failed to update your article please try again",
                     toastSuccessTitle: "Article Updated Successfully",
                     toastSuccessDescription: "Your article was updated successfully",
-                    action: `/article/${article.id}/edit`
+                    action: `/article/${article.id}/edit`,
+                    method: "patch"
                 }}
                 articleValues={article}
             />

@@ -9,4 +9,5 @@ var All = []db.Migration{
 	{Name: "0001_01_01_000003_create_jobs_table", Run: createJobsTable},
 	{Name: "2026_12_22_161830_create_articles_table", Run: createArticlesTable},
 	{Name: "2026_12_24_155715_alter_article_id_to_have_default_value", Run: alterArticleIdToHaveDefaultValue},
+	{Name: "2026_12_27_133452_alter_article_excerpt_to_be_text", Run: alterArticleExcerptToBeText},
 }
