@@ -88,7 +88,7 @@ func Delete(r *web.Request) *web.Response {
 func Edit(r *web.Request) *web.Response {
 	article, err := model.FromRoute[models.Articles](r, "id")
 	if err != nil {
-		web.Fail(err)
+		return web.Fail(err)
 	}
 
 	head.Merge(r, head.Head{Title: "Blog app | Edit"})
