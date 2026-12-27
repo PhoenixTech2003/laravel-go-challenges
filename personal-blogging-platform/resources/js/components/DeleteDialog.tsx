@@ -8,7 +8,7 @@ export default function DeleteDialog({ id }: { id: string }) {
     }
     return (
         <Dialog>
-            <DialogTrigger render={<Button className="btn bad">Delete</Button>} />
+            <DialogTrigger render={<Button variant="destructive">Delete</Button>} />
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>This will delete the article</DialogTitle>
