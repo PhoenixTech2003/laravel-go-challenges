@@ -1,10 +1,10 @@
-package auth
+package signup
 
 import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 )
 
-func SignUpShow(r *web.Request) *web.Response {
+func Show(r *web.Request) *web.Response {
 	return inertia.Render("SignUp")
 }
